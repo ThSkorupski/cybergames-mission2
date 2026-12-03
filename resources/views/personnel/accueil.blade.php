@@ -8,7 +8,7 @@
     <p>{{ $nbMachines }} machine(s) enregistrée(s), {{ $nbForfaits }} forfait(s) actif(s).</p>
 
     <ul>
-        <li>Clients (bientôt)</li>
+        <li><a href="{{ route('personnel.clients.index') }}">Clients</a></li>
         <li>Machines (bientôt)</li>
         <li>Forfaits (bientôt)</li>
         <li>Vouchers (bientôt)</li>

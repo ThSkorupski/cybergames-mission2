@@ -9,6 +9,9 @@
     @auth
         <nav>
             <a href="{{ route('accueil') }}">Accueil</a>
+            @if (auth()->user()->estPersonnel())
+                <a href="{{ route('personnel.clients.index') }}">Clients</a>
+            @endif
             <span>{{ auth()->user()->nomComplet() }}</span>
             <form method="POST" action="{{ route('logout') }}" style="display:inline">
                 @csrf
@@ -19,6 +22,10 @@
 
     @if (session('succes'))
         <p role="status">{{ session('succes') }}</p>
+    @endif
+
+    @if (session('erreur'))
+        <p role="alert">{{ session('erreur') }}</p>
     @endif
 
     <main>
