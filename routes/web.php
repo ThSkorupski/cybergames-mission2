@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ClientController;
 use Illuminate\Support\Facades\Route;
 
 // visiteurs non connectés
@@ -18,5 +19,6 @@ Route::middleware(['auth', 'actif'])->group(function () {
     // réservé au personnel et à l'admin
     Route::middleware('personnel')->prefix('personnel')->name('personnel.')->group(function () {
         Route::get('/', [AccueilController::class, 'personnel'])->name('accueil');
+        Route::resource('clients', ClientController::class)->except('show');
     });
 });
