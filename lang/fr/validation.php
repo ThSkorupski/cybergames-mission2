@@ -29,5 +29,13 @@ return [
         'email' => 'adresse e-mail',
         'password' => 'mot de passe',
         'actif' => 'compte actif',
+        'categorie_id' => 'catégorie',
+        'statut' => 'statut',
+        'jeux' => 'jeux',
+        'jeux.*' => 'jeux',
+        'libelle' => 'libellé',
+        'description' => 'description',
+        'titre' => 'titre',
+        'editeur' => 'éditeur',
     ],
 ];

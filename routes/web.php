@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\JeuController;
+use App\Http\Controllers\MachineController;
 use Illuminate\Support\Facades\Route;
 
 // visiteurs non connectés
@@ -20,5 +23,9 @@ Route::middleware(['auth', 'actif'])->group(function () {
     Route::middleware('personnel')->prefix('personnel')->name('personnel.')->group(function () {
         Route::get('/', [AccueilController::class, 'personnel'])->name('accueil');
         Route::resource('clients', ClientController::class)->except('show');
+        Route::resource('machines', MachineController::class)->except('show');
+        // parameters() : Laravel devinerait mal le singulier de ces mots français
+        Route::resource('categories', CategorieController::class)->except('show')->parameters(['categories' => 'categorie']);
+        Route::resource('jeux', JeuController::class)->except('show')->parameters(['jeux' => 'jeu']);
     });
 });
