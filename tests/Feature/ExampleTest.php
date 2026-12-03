@@ -2,18 +2,18 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_un_visiteur_est_renvoye_vers_la_connexion(): void
     {
-        $response = $this->get('/');
+        $this->get('/')->assertRedirect(route('login'));
+        $this->get('/personnel')->assertRedirect(route('login'));
+    }
 
-        $response->assertStatus(200);
+    public function test_la_page_de_connexion_s_affiche(): void
+    {
+        $this->get('/login')->assertOk()->assertSee('Se connecter');
     }
 }
