@@ -1,7 +1,22 @@
 <?php
 
+use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// visiteurs non connectés
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'formulaire'])->name('login');
+    Route::post('/login', [AuthController::class, 'connexion']);
+});
+
+// utilisateurs connectés et actifs
+Route::middleware(['auth', 'actif'])->group(function () {
+    Route::get('/', [AccueilController::class, 'index'])->name('accueil');
+    Route::post('/logout', [AuthController::class, 'deconnexion'])->name('logout');
+
+    // réservé au personnel et à l'admin
+    Route::middleware('personnel')->prefix('personnel')->name('personnel.')->group(function () {
+        Route::get('/', [AccueilController::class, 'personnel'])->name('accueil');
+    });
 });
