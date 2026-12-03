@@ -11,6 +11,7 @@
             <a href="{{ route('accueil') }}">Accueil</a>
             @if (auth()->user()->estPersonnel())
                 <a href="{{ route('personnel.clients.index') }}">Clients</a>
+                <a href="{{ route('personnel.machines.index') }}">Machines</a>
             @endif
             <span>{{ auth()->user()->nomComplet() }}</span>
             <form method="POST" action="{{ route('logout') }}" style="display:inline">
