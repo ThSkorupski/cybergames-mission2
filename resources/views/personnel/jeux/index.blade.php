@@ -6,13 +6,14 @@
     <h1>Jeux</h1>
 
     <p>
-        <a href="{{ route('personnel.jeux.create') }}">Nouveau jeu</a>
+        <a class="bouton" href="{{ route('personnel.jeux.create') }}">Nouveau jeu</a>
         · <a href="{{ route('personnel.machines.index') }}">Retour aux machines</a>
     </p>
 
     @if ($jeux->isEmpty())
         <p>Aucun jeu pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr><th>Titre</th><th>Éditeur</th><th>Machines</th><th>Actions</th></tr>
@@ -36,5 +37,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 @endsection

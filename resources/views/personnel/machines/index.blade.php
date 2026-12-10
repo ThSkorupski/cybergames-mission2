@@ -6,7 +6,7 @@
     <h1>Machines</h1>
 
     <p>
-        <a href="{{ route('personnel.machines.create') }}">Nouvelle machine</a>
+        <a class="bouton" href="{{ route('personnel.machines.create') }}">Nouvelle machine</a>
         · <a href="{{ route('personnel.categories.index') }}">Catégories</a>
         · <a href="{{ route('personnel.jeux.index') }}">Jeux</a>
     </p>
@@ -14,6 +14,7 @@
     @if ($machines->isEmpty())
         <p>Aucune machine pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr><th>Nom</th><th>Catégorie</th><th>Statut</th><th>Jeux</th><th>Actions</th></tr>
@@ -44,5 +45,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 @endsection

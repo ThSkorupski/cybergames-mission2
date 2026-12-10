@@ -5,11 +5,12 @@
 @section('contenu')
     <h1>Clients</h1>
 
-    <p><a href="{{ route('personnel.clients.create') }}">Nouveau client</a></p>
+    <p><a class="bouton" href="{{ route('personnel.clients.create') }}">Nouveau client</a></p>
 
     @if ($clients->isEmpty())
         <p>Aucun client pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr>
@@ -45,5 +46,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 @endsection

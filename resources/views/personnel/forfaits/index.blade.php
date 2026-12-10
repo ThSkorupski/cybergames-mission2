@@ -5,11 +5,12 @@
 @section('contenu')
     <h1>Forfaits</h1>
 
-    <p><a href="{{ route('personnel.forfaits.create') }}">Nouveau forfait</a></p>
+    <p><a class="bouton" href="{{ route('personnel.forfaits.create') }}">Nouveau forfait</a></p>
 
     @if ($forfaits->isEmpty())
         <p>Aucun forfait pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr><th>Nom</th><th>Durée</th><th>Prix</th><th>Catégorie</th><th>Statut</th><th>Actions</th></tr>
@@ -35,5 +36,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 @endsection

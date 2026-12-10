@@ -6,13 +6,14 @@
     <h1>Catégories de machines</h1>
 
     <p>
-        <a href="{{ route('personnel.categories.create') }}">Nouvelle catégorie</a>
+        <a class="bouton" href="{{ route('personnel.categories.create') }}">Nouvelle catégorie</a>
         · <a href="{{ route('personnel.machines.index') }}">Retour aux machines</a>
     </p>
 
     @if ($categories->isEmpty())
         <p>Aucune catégorie pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr><th>Libellé</th><th>Description</th><th>Machines</th><th>Actions</th></tr>
@@ -36,5 +37,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     @endif
 @endsection
