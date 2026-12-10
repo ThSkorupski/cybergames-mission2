@@ -6,6 +6,7 @@ use App\Enums\StatutMachine;
 use App\Enums\StatutVoucher;
 use App\Models\Concerns\DureeLisible;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use InvalidArgumentException;
@@ -31,6 +32,12 @@ class Voucher extends Model
             'date_debut' => 'immutable_datetime',
             'date_fin' => 'immutable_datetime',
         ];
+    }
+
+    /** Filtre « en cours » : démarré et pas encore fini. Usage : Voucher::enCours()->get() */
+    public function scopeEnCours(Builder $requete): void
+    {
+        $requete->where('date_fin', '>', CarbonImmutable::now());
     }
 
     public function client(): BelongsTo
@@ -105,8 +112,8 @@ class Voucher extends Model
 
     /**
      * Démarre le voucher sur une machine (pas de pause : la fin est fixée tout de suite).
-     * La règle « pas deux vouchers en cours sur la même machine » demande une requête
-     * avec verrou : elle sera codée avec l'espace client.
+     * La règle « pas deux vouchers en cours » demande des verrous : passer par
+     * App\Services\DemarrageVoucher, jamais par cette méthode directement.
      */
     public function demarrer(Machine $machine): void
     {

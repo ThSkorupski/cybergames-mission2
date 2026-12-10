@@ -17,7 +17,7 @@ class MachineController extends Controller
     {
         return view('personnel.machines.index', [
             // with() : charge catégories et jeux en une fois au lieu d'une requête par ligne
-            'machines' => Machine::with(['categorie', 'jeux'])->orderBy('nom')->get(),
+            'machines' => Machine::with(['categorie', 'jeux', 'voucherEnCours'])->orderBy('nom')->get(),
         ]);
     }
 
