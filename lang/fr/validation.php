@@ -30,6 +30,8 @@ return [
         'password' => 'mot de passe',
         'actif' => 'compte actif',
         'categorie_id' => 'catégorie',
+        'duree_minutes' => 'durée',
+        'prix' => 'prix',
         'statut' => 'statut',
         'jeux' => 'jeux',
         'jeux.*' => 'jeux',
