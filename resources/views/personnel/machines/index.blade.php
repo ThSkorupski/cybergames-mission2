@@ -23,7 +23,13 @@
                     <tr>
                         <td>{{ $machine->nom }}</td>
                         <td>{{ $machine->categorie->libelle }}</td>
-                        <td>{{ $machine->statut->libelle() }}</td>
+                        <td>
+                            @if ($machine->voucherEnCours)
+                                Occupée jusqu'à {{ $machine->voucherEnCours->date_fin->format('H:i') }}
+                            @else
+                                {{ $machine->statut->libelle() }}
+                            @endif
+                        </td>
                         <td>{{ $machine->jeux->pluck('titre')->implode(', ') }}</td>
                         <td>
                             <a href="{{ route('personnel.machines.edit', $machine) }}">Modifier</a>
