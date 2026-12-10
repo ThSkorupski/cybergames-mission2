@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\StatutMachine;
 use App\Enums\StatutVoucher;
+use App\Models\Concerns\DureeLisible;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,6 +17,8 @@ use LogicException;
  */
 class Voucher extends Model
 {
+    use DureeLisible;
+
     /** Un voucher non utilisé expire au bout de ce nombre de jours. */
     public const JOURS_VALIDITE = 30;
 
