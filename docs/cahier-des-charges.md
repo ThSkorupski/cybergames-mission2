@@ -86,7 +86,7 @@ La base contient sept tables métier, détaillées dans le [schéma de la base](
 | Framework | Laravel 13 (Eloquent, Blade, migrations) |
 | Langage | PHP 8.3 |
 | Données | MySQL |
-| Interface | HTML généré par Blade, JavaScript pour le compte à rebours et les confirmations (autorisé par les enseignants) |
+| Interface | HTML généré par Blade, une feuille de style CSS simple (`public/css/style.css`), JavaScript pour le compte à rebours et les confirmations (autorisé par les enseignants) |
 | Versions | Git et GitHub, une branche par fonctionnalité puis pull request |
 
 | Risque | Mesure |
@@ -122,7 +122,6 @@ Les livrables sont disponibles dans le [dépôt GitHub du projet](https://github
 
 ## Limites connues
 
-- **Mise en forme :** l'interface n'a pas encore de feuille de style.
 - **Fin de session :** le site affiche la fin du temps mais n'agit pas sur le poste.
 - **Maintenance pendant une session :** le personnel peut changer le statut d'une machine occupée ; la session continue et la liste affiche « Occupée » jusqu'à sa fin.
 - **Mot de passe :** le client ne peut ni le changer ni le récupérer lui-même.

@@ -6,7 +6,7 @@
     <h1>{{ $client ? 'Vouchers de '.$client->nomComplet() : 'Vouchers' }}</h1>
 
     <p>
-        <a href="{{ route('personnel.vouchers.create', $client ? ['client' => $client->id] : []) }}">Attribuer des vouchers</a>
+        <a class="bouton" href="{{ route('personnel.vouchers.create', $client ? ['client' => $client->id] : []) }}">Attribuer des vouchers</a>
         @if ($client)
             · <a href="{{ route('personnel.vouchers.index') }}">Voir tous les vouchers</a>
         @endif
@@ -15,6 +15,7 @@
     @if ($vouchers->isEmpty())
         <p>Aucun voucher pour le moment.</p>
     @else
+        <div class="tableau">
         <table>
             <thead>
                 <tr>
@@ -55,6 +56,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
 
         @if ($vouchers->hasPages())
             <p>

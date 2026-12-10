@@ -72,6 +72,7 @@ L'export SQL contient en plus quelques vouchers d'exemple. Un voucher non utilis
 | `app/Services/DemarrageVoucher.php` | Démarrage d'un voucher, protégé contre les demandes simultanées |
 | `app/Enums/` | Rôles et statuts |
 | `resources/views/` | Pages Blade |
+| `public/css/style.css` | Mise en forme du site |
 | `database/` | Migrations, données de test, export SQL |
 | `lang/fr/` | Messages de validation en français |
 

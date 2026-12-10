@@ -3,6 +3,7 @@
 @section('titre', 'Connexion')
 
 @section('contenu')
+    <div class="etroit">
     <h1>Connexion</h1>
 
     @if ($errors->any())
@@ -27,4 +28,5 @@
 
         <button type="submit">Se connecter</button>
     </form>
+    </div>
 @endsection
